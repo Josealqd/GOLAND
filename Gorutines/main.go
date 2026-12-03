@@ -1,12 +1,6 @@
 package main
 
-import (
-	"bufio"
-	"fmt"
-	"os"
-	"strconv"
-	"strings"
-)
+import "fmt"
 
 func calcularMaximo(nums []int, ch chan int) {
 	max := nums[0]
@@ -37,27 +31,20 @@ func contarPares(nums []int, ch chan int) {
 }
 
 func main() {
+	numeros := []int{2, 5, 8, 3, 4}
 
-	fmt.Print("Ingresa los números separados por espacio: ")
-	scanner := bufio.NewScanner(os.Stdin)
-	scanner.Scan()
-
-	partes := strings.Fields(scanner.Text())
-	var numeros []int
-	for _, p := range partes {
-		num, _ := strconv.Atoi(p)
-		numeros = append(numeros, num)
-	}
-
+	// Crear un canal
 	chMax := make(chan int)
 	chProd := make(chan int)
 	chPares := make(chan int)
 
+	
 	go calcularMaximo(numeros, chMax)
 	go calcularProducto(numeros, chProd)
 	go contarPares(numeros, chPares)
 
-	// resultados
+	// Recibir los resultados 
+	fmt.Println("Lista:", numeros)
 	fmt.Println("Máximo:", <-chMax)
 	fmt.Println("Producto:", <-chProd)
 	fmt.Println("Cantidad de pares:", <-chPares)
